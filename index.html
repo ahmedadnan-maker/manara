@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ZYQ — زيك | أكاديمية الذكاء الاصطناعي والمهارات الرقمية</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/davidshimjs/qrcodejs@gh-pages/qrcode.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+<style>
+/* Hallmark v2.0.0 · atmospheric · theme ZYQ-brand · job: register · signature: lit shield + Think. + countdown */
+:root{
+  --bg:#021433;--bg-2:#04224f;--bg-3:#0a3170;
+  --line:rgba(156,195,255,.14);--line-2:rgba(156,195,255,.28);
+  --accent:#3d8bff;--accent-2:#6fa8ff;--accent-3:#9cc3ff;
+  --silver:#dfe7f3;--silver-2:#cfe0ff;--fg:#fff;--muted:#9db2d6;
+  --logo:url("data:image/jpeg;base64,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");--font-ar:'Cairo',sans-serif;--font-en:'Montserrat',sans-serif;
+  --maxw:1180px;--gap:20px;--r:18px;--glow:0 0 60px rgba(61,139,255,.35);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{overflow-x:clip}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--fg);font-family:var(--font-ar);font-size:17px;line-height:1.75;-webkit-font-smoothing:antialiased;
+  background-image:radial-gradient(1200px 600px at 50% -10%,rgba(61,139,255,.16),transparent 60%),radial-gradient(900px 500px at 90% 20%,rgba(10,49,112,.5),transparent 55%);background-attachment:fixed}
+.wrap{max-width:var(--maxw);margin-inline:auto;padding-inline:22px}
+section{padding:86px 0}
+h1,h2,h3{font-weight:900;line-height:1.2;letter-spacing:-.01em}
+.en{font-family:var(--font-en)}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--accent-2);outline-offset:3px;border-radius:6px}
+.nav{position:sticky;top:0;z-index:40;background:rgba(2,20,51,.72);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:800}
+.brand img{width:38px;height:38px;object-fit:contain}
+.brand .w{font-family:var(--font-en);font-size:1.35rem;letter-spacing:.06em;color:var(--silver)}
+.brand .w small{display:block;font-family:var(--font-ar);font-size:.7rem;color:var(--muted);letter-spacing:0}
+.navlinks{display:flex;gap:26px;align-items:center}
+.navlinks a{color:var(--muted);font-size:.95rem;font-weight:600;transition:color .2s ease}
+.navlinks a:hover{color:var(--fg)}
+.btn{display:inline-flex;align-items:center;gap:9px;font-family:var(--font-ar);font-weight:700;font-size:1rem;padding:13px 26px;border-radius:999px;cursor:pointer;border:1px solid transparent;transition:transform .2s ease,box-shadow .2s ease,background-color .2s ease,border-color .2s ease}
+.btn-primary{background:linear-gradient(135deg,var(--accent),var(--bg-3));color:#fff;box-shadow:var(--glow)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 0 70px rgba(61,139,255,.55)}
+.btn-ghost{background:rgba(156,195,255,.06);border-color:var(--line-2);color:var(--silver)}
+.btn-ghost:hover{transform:translateY(-2px);background:rgba(156,195,255,.12)}
+.btn.sm{padding:8px 16px;font-size:.88rem}
+.btn.gold{background:linear-gradient(135deg,#e8c56a,#b8923a);color:#201500;box-shadow:none}
+.btn.red{background:rgba(255,90,90,.15);border-color:rgba(255,90,90,.4);color:#ff9a9a}
+.nav .btn{padding:10px 20px}
+.hero{text-align:center;padding:60px 0 54px}
+.shield{width:min(250px,50vw);aspect-ratio:1;margin:0 auto 10px;-webkit-mask-image:radial-gradient(circle at 50% 46%,#000 52%,transparent 72%);mask-image:radial-gradient(circle at 50% 46%,#000 52%,transparent 72%);animation:float 6s ease-in-out infinite}
+.zlogo{display:inline-block;background:var(--logo) center/contain no-repeat;flex:0 0 auto}.shield .zlogo{width:100%;height:100%;filter:drop-shadow(0 14px 40px rgba(61,139,255,.45))}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+.think{font-family:var(--font-en);font-weight:800;font-size:clamp(2.6rem,9vw,5rem);color:var(--silver);letter-spacing:.02em;line-height:1;margin:2px 0 6px;text-shadow:0 0 40px rgba(111,168,255,.4)}
+.think b{color:var(--accent-2)}
+.hero h1{font-size:clamp(1.5rem,4.4vw,2.5rem);color:#fff;margin:14px 0 10px}
+.hero .lead{color:var(--muted);font-size:clamp(1rem,2.4vw,1.2rem);max-width:620px;margin:0 auto 26px}
+.hero .cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.count{margin:36px auto 0;max-width:560px}
+.count .k{color:var(--accent-2);font-weight:700;font-size:.95rem;margin-bottom:12px}
+.count .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.cell{background:linear-gradient(180deg,rgba(10,49,112,.55),rgba(4,34,79,.35));border:1px solid var(--line-2);border-radius:16px;padding:16px 8px}
+.cell .n{font-family:var(--font-en);font-weight:800;font-size:clamp(1.8rem,6vw,2.6rem);color:#fff;line-height:1}
+.cell .l{color:var(--muted);font-size:.82rem;margin-top:6px}
+.head{text-align:center;max-width:660px;margin:0 auto 40px}
+.head .tag{color:var(--accent-2);font-weight:700;font-size:.95rem;margin-bottom:10px}
+.head h2{font-size:clamp(1.7rem,5vw,2.6rem);color:#fff}
+.head p{color:var(--muted);margin-top:12px}
+.std{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;max-width:940px;margin:0 auto 44px}
+.std .pill{display:flex;align-items:center;gap:9px;background:rgba(10,49,112,.4);border:1px solid var(--line);border-radius:999px;padding:10px 18px;font-size:.92rem;color:var(--silver-2)}
+.std .pill b{color:#fff;font-family:var(--font-en);font-weight:800}
+.courses{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap)}
+.course{background:linear-gradient(180deg,rgba(10,49,112,.4),rgba(4,34,79,.25));border:1px solid var(--line);border-radius:var(--r);padding:26px 24px;position:relative;transition:transform .25s ease,border-color .25s ease}
+.course:hover{transform:translateY(-5px);border-color:var(--line-2)}
+.course .cimg{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px;margin-bottom:14px;border:1px solid var(--line)}
+.course .top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.course .no{font-family:var(--font-en);font-weight:800;font-size:2rem;color:rgba(111,168,255,.35);line-height:1}
+.course .free{font-size:.72rem;font-weight:700;color:#06243a;background:var(--accent-2);border-radius:999px;padding:4px 11px}
+.course h3{font-size:1.2rem;color:#fff;margin:8px 0 1px}
+.course .en-name{font-family:var(--font-en);font-weight:700;color:var(--accent-2);font-size:.9rem;margin-bottom:9px}
+.course .slg{color:var(--silver-2);font-weight:700;font-size:.95rem;margin-bottom:9px}
+.course .who{color:var(--muted);font-size:.9rem}
+.course .price{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 4px;font-size:.82rem;color:var(--muted)}
+.course .price span{background:rgba(156,195,255,.08);border-radius:7px;padding:4px 9px}
+.course .price .main{color:#fff;font-weight:700}
+.course .row{display:flex;gap:10px;align-items:center;margin-top:14px;flex-wrap:wrap}
+.course .reg{display:inline-flex;align-items:center;gap:6px;color:#fff;background:linear-gradient(135deg,var(--accent),var(--bg-3));padding:9px 18px;border-radius:999px;font-weight:700;font-size:.9rem;box-shadow:0 0 30px rgba(61,139,255,.3)}
+.course .more{background:none;border:0;color:var(--accent-2);font-family:var(--font-ar);font-weight:700;font-size:.9rem;cursor:pointer;padding:6px 2px}
+.course .det{display:none;margin-top:16px;padding-top:16px;border-top:1px solid var(--line)}
+.course.open .det{display:block}
+.course .det h4{color:var(--silver);font-size:.9rem;margin:12px 0 7px;font-weight:700}
+.course .det h4:first-child{margin-top:0}
+.course .det ul{list-style:none;display:flex;flex-direction:column;gap:6px}
+.course .det li{color:var(--muted);font-size:.88rem;padding-right:16px;position:relative}
+.course .det li::before{content:"";position:absolute;right:0;top:9px;width:6px;height:6px;border-radius:50%;background:var(--accent-2)}
+.course .det .tools{color:var(--accent-3);font-size:.85rem}
+.course .det .proj{color:var(--silver-2);font-size:.88rem;background:rgba(61,139,255,.08);border-radius:10px;padding:10px 12px;margin-top:4px}
+.paths{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--gap);max-width:1000px;margin:0 auto}
+.path{border:1px solid var(--line);border-radius:14px;padding:20px}
+.path h4{color:#fff;font-size:1.02rem;margin-bottom:10px}
+.path .seq{display:flex;flex-wrap:wrap;gap:6px;align-items:center;color:var(--muted);font-size:.82rem}
+.path .seq b{font-family:var(--font-en);color:var(--accent-2);background:rgba(61,139,255,.12);border-radius:6px;padding:2px 8px}
+.about{display:grid;grid-template-columns:1fr 1.25fr;gap:48px;align-items:center}
+.about .photo{aspect-ratio:4/5;border-radius:var(--r);border:1px solid var(--line-2);background:linear-gradient(160deg,var(--bg-3),var(--bg-2));display:flex;align-items:center;justify-content:center;text-align:center;color:var(--muted);font-size:.9rem;padding:20px;overflow:hidden}
+.about .photo img{width:100%;height:100%;object-fit:cover}
+.about h2{font-size:clamp(1.7rem,4.6vw,2.4rem);color:#fff;margin-bottom:6px}
+.about .role{color:var(--accent-2);font-family:var(--font-en);font-weight:700;margin-bottom:18px}
+.about p{color:var(--muted);margin-bottom:22px}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.stat{border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.stat .n{font-family:var(--font-en);font-weight:800;font-size:1.7rem;color:var(--accent-2);line-height:1}
+.stat .l{color:var(--muted);font-size:.9rem;margin-top:6px}
+.fac{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap)}
+.slot{aspect-ratio:4/3;border-radius:var(--r);border:1px dashed var(--line-2);background:linear-gradient(160deg,rgba(10,49,112,.3),rgba(4,34,79,.2));display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;color:var(--muted);padding:18px;overflow:hidden}
+.slot b{color:var(--silver);font-weight:700}
+.slot span{font-size:.8rem;opacity:.75}
+.slot img{width:100%;height:100%;object-fit:cover}
+.reg{background:linear-gradient(180deg,rgba(10,49,112,.45),rgba(4,34,79,.3));border:1px solid var(--line-2);border-radius:26px;padding:48px clamp(22px,5vw,56px);max-width:860px;margin-inline:auto}
+.reg .head{margin-bottom:30px}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.field{display:flex;flex-direction:column;gap:7px}
+.field.full{grid-column:1/-1}
+.field label{font-size:.9rem;color:var(--silver-2);font-weight:600}
+.field input,.field select,.field textarea{font-family:var(--font-ar);font-size:1rem;color:#fff;background:rgba(2,20,51,.6);border:1px solid var(--line-2);border-radius:12px;padding:13px 15px;transition:border-color .2s ease}
+.field input::placeholder,.field textarea::placeholder{color:#6f84ad}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--accent)}
+.field select option{background:var(--bg-2);color:#fff}
+.field textarea{resize:vertical;min-height:80px;line-height:1.7}
+.actions{grid-column:1/-1;display:flex;gap:14px;flex-wrap:wrap;margin-top:6px}
+.wa{display:inline-flex;align-items:center;gap:9px;background:#1e7d3a;color:#fff}
+.wa:hover{transform:translateY(-2px);background:#249247}
+.note{color:var(--muted);font-size:.85rem;text-align:center;margin-top:16px}
+.msg{text-align:center;font-weight:600;margin-top:12px}
+footer{border-top:1px solid var(--line);padding:56px 0 40px;margin-top:40px}
+.foot{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:34px}
+.foot .brand{margin-bottom:14px}
+.foot p,.foot a{color:var(--muted);font-size:.95rem}
+.foot h4{color:var(--silver);font-size:1rem;margin-bottom:14px;font-weight:700}
+.foot ul{list-style:none;display:flex;flex-direction:column;gap:10px}
+.foot ul a{display:inline-flex;align-items:center;gap:9px;transition:color .2s ease}
+.foot ul a:hover{color:var(--fg)}
+.foot svg{width:18px;height:18px;flex:0 0 auto;fill:var(--accent-2)}
+.copy{text-align:center;color:var(--muted);font-size:.85rem;margin-top:40px;padding-top:24px;border-top:1px solid var(--line)}
+.copy a{color:var(--muted);cursor:pointer}
+/* admin overlay */
+.ov{display:none;position:fixed;inset:0;z-index:9999;background:linear-gradient(160deg,#021433,#07183a);overflow:auto;padding:26px}
+.ov.on{display:block}
+.ov .inner{max-width:1040px;margin-inline:auto}
+.ov .bar{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;flex-wrap:wrap;gap:12px}
+.ov h2{color:#fff;font-size:1.5rem}
+.tabs{display:flex;gap:10px;margin-bottom:20px;flex-wrap:wrap}
+.tabs button{background:rgba(156,195,255,.07);border:1px solid var(--line);color:var(--silver);font-family:var(--font-ar);font-weight:700;padding:10px 20px;border-radius:999px;cursor:pointer}
+.tabs button.act{background:var(--accent);color:#fff;border-color:var(--accent)}
+.pane{display:none}.pane.on{display:block}
+.alist{display:flex;flex-direction:column;gap:10px}
+.arow{display:flex;align-items:center;gap:14px;background:rgba(10,49,112,.35);border:1px solid var(--line);border-radius:14px;padding:12px 16px}
+.arow .n{font-family:var(--font-en);font-weight:800;color:var(--accent-2);min-width:30px}
+.arow .t{flex:1}.arow .t b{color:#fff}.arow .t small{color:var(--muted);display:block;font-size:.82rem}
+.atable{width:100%;border-collapse:collapse;font-size:.88rem}
+.atable th{background:rgba(255,255,255,.06);color:var(--silver);padding:10px;text-align:right}
+.atable td{border-top:1px solid var(--line);padding:10px;color:var(--muted)}
+.statrow{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.statbox{background:rgba(47,227,198,.1);border:1px solid var(--accent);border-radius:14px;padding:14px 22px;text-align:center}
+.statbox .n{font-family:var(--font-en);font-weight:800;font-size:1.8rem;color:var(--accent-2)}
+.statbox .l{color:var(--muted);font-size:.85rem}
+.editor{background:rgba(4,34,79,.6);border:1px solid var(--line-2);border-radius:18px;padding:24px;margin-top:16px}
+.badge-gold{display:inline-block;background:var(--accent-2);color:#06243a;font-size:.72rem;font-weight:800;border-radius:999px;padding:3px 10px;margin-inline:6px}
+.cert{width:1000px;max-width:100%;aspect-ratio:1.414/1;position:relative;background:radial-gradient(1200px 520px at 50% 0%,#0a3170,#021433 72%);color:#fff;border:3px solid #e8c56a;border-radius:10px;padding:44px 54px;font-family:var(--font-ar);overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.cert::before{content:"";position:absolute;inset:14px;border:1px solid rgba(232,197,106,.5);border-radius:6px;pointer-events:none}
+.cert .wm{position:absolute;inset:0;background:var(--logo) center/320px no-repeat;opacity:.06}
+.cert .ctop{display:flex;align-items:center;justify-content:space-between;position:relative}
+.cert .clogo{width:68px;height:68px;background:var(--logo) center/contain no-repeat;flex:0 0 auto}
+.cert .cbrand{font-family:var(--font-en);font-weight:800;font-size:1.4rem;color:#dfe7f3;letter-spacing:.1em;text-align:center;line-height:1.1}
+.cert .cbrand small{display:block;font-size:.72rem;color:#e8c56a;letter-spacing:.28em}
+.cert h2{text-align:center;font-size:2rem;color:#e8c56a;margin:22px 0 2px;position:relative}
+.cert .sub{text-align:center;color:#9db2d6;margin-bottom:18px;position:relative}
+.cert .cname{text-align:center;font-size:2.3rem;font-weight:900;color:#fff;margin:6px 0;position:relative;text-shadow:0 2px 20px rgba(61,139,255,.4)}
+.cert .cline{text-align:center;color:#dfe7f3;font-size:1.08rem;position:relative;max-width:760px;margin:0 auto;line-height:1.8}
+.cert .cgold{color:#e8c56a;font-weight:800}
+.cert .cstar{text-align:center;color:#e8c56a;font-weight:800;margin-top:10px;position:relative}
+.cert .cfoot{display:flex;align-items:flex-end;justify-content:space-between;margin-top:30px;position:relative;gap:20px}
+.cert .sig{text-align:center}.cert .sig .l{width:210px;border-top:1px solid rgba(232,197,106,.6);margin-bottom:6px}.cert .sig b{color:#fff}.cert .sig small{color:#9db2d6;display:block;font-size:.8rem}
+.cert .cmeta{text-align:center;color:#9db2d6;font-size:.82rem}
+.cert .cqr{text-align:center}.cert .cqr>div{background:#fff;padding:6px;border-radius:8px;display:inline-block}.cert .cqr small{display:block;color:#9db2d6;font-size:.7rem;margin-top:4px}
+.cert.en{direction:ltr;font-family:var(--font-en)}
+.certpage{display:flex;justify-content:center;margin-bottom:20px}
+.batchbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:rgba(4,34,79,.5);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin-bottom:12px}
+.batchbar .chk{display:flex;align-items:center;gap:6px;color:var(--silver);font-size:.9rem}
+.batchbar .chk input{width:17px;height:17px;accent-color:var(--accent)}
+@media print{body *{visibility:hidden}.ov.on,.ov.on *{visibility:visible}.ov.on{position:absolute;inset:0;background:#fff;padding:0;overflow:visible}.ov.on .bar{display:none}.cert{box-shadow:none}.certpage{page-break-after:always;margin:0}}
+@media (max-width:980px){.paths{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:860px){.courses,.fac{grid-template-columns:1fr}.paths{grid-template-columns:1fr}.about{grid-template-columns:1fr;gap:28px}.about .photo{max-width:320px;margin-inline:auto}.form{grid-template-columns:1fr}.foot{grid-template-columns:1fr;gap:26px}.navlinks{display:none}section{padding:60px 0}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}html{scroll-behavior:auto}.btn,.course{transition:none}}
+</style>
+</head>
+<body>
+<nav class="nav"><div class="wrap">
+  <a class="brand" href="#top"><span class="zlogo" style="width:38px;height:38px"></span><span class="w">ZYQ<small>زيك</small></span></a>
+  <div class="navlinks"><a href="#courses">الدورات</a><a href="#paths">المسارات</a><a href="#about">المؤسس</a><a href="#contact">تواصل</a></div>
+  <a href="#register" class="btn btn-primary">سجّل الآن</a>
+</div></nav>
+
+<header id="top" class="hero wrap">
+  <div class="shield"><span class="zlogo"></span></div>
+  <div class="think en">Think<b>.</b></div>
+  <h1>الذكاء الاصطناعي والمهارات الرقمية</h1>
+  <p class="lead">دورات عملية من الصفر للاحتراف — لكل التخصصات، بمتابعة شخصية.</p>
+  <div class="cta"><a href="#register" class="btn btn-primary">سجّل الآن</a><a href="#courses" class="btn btn-ghost">شوف الدورات</a></div>
+  <div class="count" aria-live="polite">
+    <div class="k">الافتتاح الرسمي — الجمعة 18 كانون الأول 2026، 6:00 مساءً</div>
+    <div class="grid">
+      <div class="cell"><div class="n" id="cd-d">0</div><div class="l">يوم</div></div>
+      <div class="cell"><div class="n" id="cd-h">0</div><div class="l">ساعة</div></div>
+      <div class="cell"><div class="n" id="cd-m">0</div><div class="l">دقيقة</div></div>
+      <div class="cell"><div class="n" id="cd-s">0</div><div class="l">ثانية</div></div>
+    </div>
+  </div>
+</header>
+
+<section id="courses" class="wrap">
+  <div class="head"><div class="tag">ابدأ من الصفر</div><h2>الدورات</h2><p>دورات بمعايير موحّدة — كل دورة 4 أيام بمتابعة شخصية وشهادة موثّقة.</p></div>
+  <div class="std">
+    <div class="pill"><b>150,000</b> د.ع للدورة</div><div class="pill"><b>4</b> أيام متتالية</div>
+    <div class="pill"><b>12</b> ساعة تدريبية</div><div class="pill"><b>8</b> مقاعد بالدفعة</div>
+    <div class="pill">70% تطبيق عملي</div><div class="pill">شهادة بـ QR للتحقق</div>
+  </div>
+  <div class="courses" id="courseGrid"></div>
+</section>
+
+<section id="paths" class="wrap">
+  <div class="head"><div class="tag">خطّط رحلتك</div><h2>المسارات</h2><p>مجموعات دورات مرتّبة حسب هدفك — تتدرّج من الأساس للاحتراف.</p></div>
+  <div class="paths" id="pathGrid"></div>
+</section>
+
+<section id="about" class="wrap">
+  <div class="about">
+    <div class="photo" id="founderPhoto">صورة المؤسس<br><span style="font-size:.8rem;opacity:.7">تُستبدل من لوحة التحكم</span></div>
+    <div>
+      <h2>م.د. أحمد عدنان المحنّا</h2>
+      <div class="role en">Founder &amp; Director</div>
+      <p>دكتوراه في هندسة الاتصالات، متخصص بخوارزميات الذكاء الاصطناعي، وتدريسي جامعي بخبرة أكاديمية طويلة في التدريب والتدريس. مؤسس ومدرّب أكاديمية ZYQ.</p>
+      <div class="stats">
+        <div class="stat"><div class="n">+12</div><div class="l">سنة خبرة أكاديمية</div></div>
+        <div class="stat"><div class="n">+1000</div><div class="l">متدرّب</div></div>
+        <div class="stat"><div class="n">32</div><div class="l">بحثاً في Scopus</div></div>
+        <div class="stat"><div class="n">AI</div><div class="l">مدرّب بالمركز الوطني للذكاء الاصطناعي</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="place" class="wrap">
+  <div class="head"><div class="tag">جولة بالمكان</div><h2>الأكاديمية</h2><p>قاعة تدريب مجهّزة بلابتوب لكل متدرّب، وركن لمشاريع وروبوتات الذكاء الاصطناعي الحقيقية.</p></div>
+  <div class="fac">
+    <div class="slot" id="fac1"><b>قاعة التدريب</b><span>تُستبدل من لوحة التحكم</span></div>
+    <div class="slot" id="fac2"><b>ركن المشاريع والروبوتات</b><span>تُستبدل من لوحة التحكم</span></div>
+    <div class="slot" id="fac3"><b>صالة الاستقبال</b><span>تُستبدل من لوحة التحكم</span></div>
+  </div>
+</section>
+
+<section id="register" class="wrap">
+  <div class="reg">
+    <div class="head"><div class="tag">عرض خاص لمن يسجّل يوم الافتتاح</div><h2>سجّل الآن</h2><p>اترك بياناتك ويتواصل وياك فريق الأكاديمية، أو كلّمنا مباشرة على واتساب.</p></div>
+    <form class="form" onsubmit="return false">
+      <div class="field"><label>الاسم الكامل</label><input id="rName" type="text" placeholder="اكتب اسمك"></div>
+      <div class="field"><label>رقم الموبايل</label><input id="rPhone" type="tel" dir="ltr" placeholder="07XX XXX XXXX"></div>
+      <div class="field"><label>التخصص</label><input id="rSpec" type="text" placeholder="تخصصك أو مجال عملك"></div>
+      <div class="field"><label>الدورة المطلوبة</label><select id="regCourse"><option value="">— اختر الدورة —</option></select></div>
+      <div class="actions">
+        <button class="btn btn-primary" type="submit" onclick="submitReg()">إرسال الطلب</button>
+        <a class="btn wa" href="https://wa.me/9647814268824" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M.06 24l1.68-6.13A11.86 11.86 0 010 11.93C0 5.35 5.37 0 11.95 0A11.9 11.9 0 0124 11.94c0 6.58-5.37 11.93-11.95 11.93a12 12 0 01-5.7-1.45L.06 24zM6.6 20.2c1.68.98 3.28 1.57 5.36 1.57 5.46 0 9.9-4.43 9.9-9.83A9.86 9.86 0 0011.96 2C6.5 2 2.06 6.43 2.06 11.93a9.8 9.8 0 001.52 5.25l-1 3.63 3.98-1.04z"/></svg> تواصل واتساب</a>
+      </div>
+      <p class="msg" id="regMsg"></p>
+    </form>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="wrap foot">
+    <div><a class="brand" href="#top"><span class="zlogo" style="width:34px;height:34px"></span><span class="w">ZYQ<small>زيك</small></span></a><p>أكاديمية زيك للذكاء الاصطناعي والمهارات الرقمية — بابل، العراق.</p></div>
+    <div><h4>الموقع</h4><p>بابل – الحلة – الجمعية<br>مجاور كوزمتك هيلين، الطابق الثالث</p></div>
+    <div><h4>تواصل معنا</h4><ul>
+      <li><a href="https://wa.me/9647814268824" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M.06 24l1.68-6.13A11.86 11.86 0 010 11.93C0 5.35 5.37 0 11.95 0A11.9 11.9 0 0124 11.94c0 6.58-5.37 11.93-11.95 11.93a12 12 0 01-5.7-1.45L.06 24zM6.6 20.2c1.68.98 3.28 1.57 5.36 1.57 5.46 0 9.9-4.43 9.9-9.83A9.86 9.86 0 0011.96 2C6.5 2 2.06 6.43 2.06 11.93a9.8 9.8 0 001.52 5.25l-1 3.63 3.98-1.04z"/></svg> واتساب</a></li>
+      <li><a href="https://instagram.com/zyq_ai" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.58 0 4.85.07 3.25.15 4.77 1.69 4.92 4.92.06 1.27.07 1.65.07 4.85s0 3.58-.07 4.85c-.15 3.23-1.66 4.77-4.92 4.92-1.27.06-1.64.07-4.85.07s-3.58 0-4.85-.07c-3.26-.15-4.77-1.7-4.92-4.92C2.2 15.58 2.2 15.2 2.2 12s0-3.58.07-4.85c.15-3.23 1.66-4.77 4.92-4.92C8.42 2.2 8.8 2.2 12 2.2zm0 3.17a6.63 6.63 0 100 13.26 6.63 6.63 0 000-13.26zm0 10.94a4.31 4.31 0 110-8.62 4.31 4.31 0 010 8.62zm6.9-11.2a1.55 1.55 0 11-3.1 0 1.55 1.55 0 013.1 0z"/></svg> إنستغرام @zyq_ai</a></li>
+    </ul></div>
+  </div>
+  <div class="wrap copy"><div>ZYQ — زيك · أكاديمية الذكاء الاصطناعي والمهارات الرقمية</div><div class="cred" style="margin-top:6px"><a onclick="openVerify()">تحقّق من شهادة</a> · <a onclick="openLogin()">دخول الإدارة</a></div></div>
+</footer>
+
+<!-- certificate overlay -->
+<div class="ov" id="certOv"><div class="inner" style="max-width:1020px">
+  <div class="bar">
+    <div style="display:flex;gap:10px;flex-wrap:wrap">
+      <button class="btn btn-primary sm" onclick="downloadCertPDF()">📄 تحميل PDF</button>
+      <button class="btn gold sm" onclick="downloadCert()">🖼️ تحميل صورة</button>
+    </div>
+    <button class="btn btn-ghost sm" onclick="closeOv('certOv')">إغلاق</button>
+  </div>
+  <div id="certWrap" style="display:flex;justify-content:center"></div>
+</div></div>
+
+<!-- off-screen render stage for PDF generation -->
+<div id="renderStage" style="position:fixed;left:-20000px;top:0;width:1000px;pointer-events:none"></div>
+
+<!-- verify overlay -->
+<div class="ov" id="verifyOv"><div class="inner" style="max-width:480px;margin-top:8vh">
+  <div class="bar"><h2>تحقّق من شهادة</h2><button class="btn btn-ghost sm" onclick="closeOv('verifyOv')">إغلاق</button></div>
+  <div class="editor">
+    <div class="field" style="margin-bottom:14px"><label>رقم الشهادة التسلسلي</label><input id="vSerial" dir="ltr" placeholder="ZYQ-..."></div>
+    <button class="btn btn-primary" style="width:100%" onclick="doVerify()">تحقّق</button>
+    <div id="vResult" style="margin-top:16px"></div>
+  </div>
+</div></div>
+
+<!-- login overlay -->
+<div class="ov" id="loginOv"><div class="inner" style="max-width:420px;margin-top:8vh">
+  <div class="bar"><h2>🔒 دخول الإدارة</h2><button class="btn btn-ghost sm" onclick="closeOv('loginOv')">إغلاق</button></div>
+  <div class="editor">
+    <div class="field" style="margin-bottom:14px"><label>البريد الإلكتروني</label><input id="lEmail" dir="ltr" placeholder="admin@email.com"></div>
+    <div class="field" style="margin-bottom:18px"><label>كلمة المرور</label><input id="lPass" type="password" dir="ltr" placeholder="••••••••"></div>
+    <button class="btn btn-primary" style="width:100%" onclick="adminLogin()">دخول</button>
+    <p class="msg" id="lMsg"></p>
+  </div>
+</div></div>
+
+<!-- admin overlay -->
+<div class="ov" id="adminOv"><div class="inner">
+  <div class="bar"><h2>📊 لوحة تحكم ZYQ <span style="font-size:.6rem;color:var(--muted);font-weight:400;vertical-align:middle">نسخة 2026.12.10-5</span></h2><button class="btn btn-ghost sm" onclick="adminLogout()">خروج</button></div>
+  <div class="tabs">
+    <button class="act" onclick="tab('tCourses',this)">الدورات</button>
+    <button onclick="tab('tRegs',this)">المسجّلون</button>
+    <button onclick="tab('tTrainees',this)">المتدربون والشهادات</button>
+    <button onclick="tab('tSite',this)">صور الموقع</button>
+  </div>
+  <div class="pane on" id="tCourses">
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px">
+      <button class="btn btn-primary sm" onclick="newCourse()">➕ دورة جديدة</button>
+      <button class="btn gold sm" onclick="seedDefaults()">تعبئة الدورات الافتراضية (12)</button>
+      <button class="btn btn-ghost sm" onclick="loadAdmin()">🔄 تحديث</button>
+    </div>
+    <p class="msg" id="cMsg" style="text-align:right"></p>
+    <div id="editorBox"></div>
+    <div class="alist" id="adminCourses"></div>
+  </div>
+  <div class="pane" id="tRegs">
+    <div class="statrow" id="regStats"></div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px">
+      <button class="btn gold sm" onclick="exportRegs()">⬇️ تصدير Excel</button>
+      <button class="btn btn-ghost sm" onclick="loadRegs()">🔄 تحديث</button>
+    </div>
+    <div style="overflow:auto;border:1px solid var(--line);border-radius:12px"><table class="atable" id="regTable"></table></div>
+  </div>
+  <div class="pane" id="tTrainees">
+    <div class="editor" style="margin-top:0;margin-bottom:16px">
+      <div class="form">
+        <div class="field"><label>اسم المتدرب</label><input id="tName" placeholder="الاسم الكامل"></div>
+        <div class="field"><label>الدورة</label><input id="tCourse" list="tCourseList" placeholder="اكتب أو اختر اسم الدورة"><datalist id="tCourseList"></datalist></div>
+        <div class="field"><label>الدرجة (من 100)</label><input id="tGrade" type="number" min="0" max="100" placeholder="95"></div>
+        <div class="actions"><button class="btn btn-primary sm" onclick="addTrainee()">➕ إضافة متدرب</button>
+        <button class="btn gold sm" onclick="previewCert('ar')">👁️ معاينة الشهادة (عربي)</button>
+        <button class="btn btn-ghost sm" onclick="previewCert('en')">👁️ EN</button></div>
+      </div>
+    </div>
+    <p class="msg" id="trMsg" style="text-align:right"></p>
+    <p class="note" style="text-align:right">⭐ المتدرب المثالي = صاحب أعلى درجة بكل دورة (يُحدَّد تلقائياً).</p>
+    <div class="batchbar">
+      <label class="chk"><input type="checkbox" id="selAll" onclick="toggleAll(this)"> تحديد الكل</label>
+      <button class="btn btn-primary sm" onclick="exportBatchPDF('ar')">📄 PDF شهادات المحددين (عربي)</button>
+      <button class="btn gold sm" onclick="exportBatchPDF('en')">📄 المحددين (إنجليزي)</button>
+    </div>
+    <div class="alist" id="traineeList"></div>
+  </div>
+  <div class="pane" id="tSite">
+    <p class="note" style="text-align:right;margin-bottom:16px">بدّل صور الموقع هنا — ترفع الصورة وتنحفظ، وتبيّن بالموقع مباشرة.</p>
+    <p class="msg" id="sMsg" style="text-align:right"></p>
+    <div class="editor"><div class="form" id="siteForm"></div></div>
+  </div>
+</div></div>
+
+<script>
+const SB_URL="https://jqstmedjpgwwzzdwoucy.supabase.co";
+const SB_KEY="sb_publishable_I7ldWLfiLbUMxhCAIW_r3Q_NNaQlMty";
+const sb=supabase.createClient(SB_URL,SB_KEY);
+const DEFAULTS=[
+ {n:"01",ar:"صانع المحتوى الذكي",en:"ZYQ Create",tag:"من الفكرة إلى الانتشار.",who:"للطلبة والموظفين وأصحاب المشاريع وكل من يريد يبني حضوره على السوشيال.",learn:["كتابة أفكار وسكربتات وكابشنات جذابة","تصميم صور ومنشورات احترافية","صناعة فيديو وريلز بتعليق صوتي ومونتاج","خطة نشر وقراءة الإحصائيات"],tools:"ChatGPT · Gemini · Canva · CapCut · ElevenLabs",days:["الفكرة والجمهور والسكربت","الصور والتصاميم بالذكاء الاصطناعي","الفيديو والصوت والمونتاج","النشر والجدولة وعرض المشاريع"],proj:"ريلز كامل وخطة محتوى لشهر، جاهزة للنشر."},
+ {n:"02",ar:"مفاتيح الذكاء الاصطناعي",en:"ZYQ Start",tag:"ابدأ من الصفر بثقة.",who:"لأي شخص يريد يدخل عالم الذكاء الاصطناعي لأول مرة، بأي تخصص أو عمر.",learn:["فهم الذكاء الاصطناعي وحدوده صح","كتابة أوامر (Prompts) احترافية","استخدام أهم الأدوات بالدراسة والشغل","حماية الخصوصية والتحقق من المعلومات"],tools:"ChatGPT · Gemini · Claude · Perplexity · Notebook",days:["الذكاء الاصطناعي ببساطة وأول محادثة صح","فن كتابة الأوامر","البحث والتلخيص والترجمة وتنظيم الوقت","الصور والصوت والعروض ومشروع شخصي"],proj:"مساعد شخصي جاهز: مكتبة أوامر خاصة بالمتدرب."},
+ {n:"03",ar:"الباحث الذكي",en:"ZYQ Research",tag:"من الفكرة إلى المناقشة.",who:"لطلبة الماجستير والدكتوراه والتدريسيين والباحثين.",learn:["صياغة مشكلة بحثية وعنوان وخطة","الوصول للمصادر الموثوقة وتلخيصها","إدارة المراجع والاقتباس صح","استخدام الذكاء الاصطناعي ضمن النزاهة الأكاديمية"],tools:"Perplexity · Notebook · Scholar · Zotero · ChatGPT",days:["المشكلة البحثية والعنوان والخطة","البحث عن المصادر وقراءتها وتلخيصها","إدارة المراجع وتنظيم الفصول واللغة","الجداول والرسوم وعرض المناقشة"],proj:"خطة بحث كاملة ومكتبة مراجع وعرض للمناقشة.",note:"الذكاء الاصطناعي هنا مساعد للباحث، ولا يكتب البحث بداله."},
+ {n:"04",ar:"المصمم الذكي",en:"ZYQ Design",tag:"صمّم مثل المحترفين.",who:"لأصحاب المشاريع وصنّاع المحتوى والموظفين الي يحتاجون تصاميم.",learn:["أساسيات التصميم: الألوان والخطوط والتكوين","احتراف Canva وأدوات Magic","توليد الصور بالذكاء الاصطناعي وتعديلها","بناء هوية بصرية متكاملة"],tools:"Canva · Gemini · ChatGPT Images · إزالة الخلفية",days:["أساسيات التصميم وقواعده","Canva من الصفر للاحتراف","توليد الصور وتعديلها","مشروع: هوية بصرية ومنشورات"],proj:"هوية بصرية (شعار وألوان وخطوط) و6 منشورات."},
+ {n:"05",ar:"التسويق الرقمي الذكي",en:"ZYQ Market",tag:"بِع أكثر بمجهود أقل.",who:"لأصحاب المشاريع والمحلات والمسوّقين ومديري الصفحات.",learn:["بناء حساب تجاري وتحديد الجمهور","خطة محتوى شهرية وكتابة إعلانات","إطلاق حملات ممولة على إنستغرام وفيسبوك","قراءة النتائج وتحسين الأداء"],tools:"Meta Business Suite · Ads Manager · ChatGPT · Canva",days:["الحساب التجاري والهوية والجمهور","خطة المحتوى وكتابة الإعلانات","الإعلانات الممولة: الاستهداف والميزانية","التحليل والتحسين وأتمتة الرد"],proj:"خطة تسويق شهرية وحملة إعلانية جاهزة للإطلاق."},
+ {n:"06",ar:"الموظف الذكي",en:"ZYQ Office",tag:"خلّص شغل يوم كامل بساعة.",who:"للموظفين في الدوائر والشركات والإداريين والسكرتارية.",learn:["كتابة الكتب الرسمية والتقارير وتنسيقها","تصميم عروض تقديمية مؤثرة بسرعة","تنظيم الإيميلات والملفات والاجتماعات","أتمتة المهام المتكررة"],tools:"Word · PowerPoint · Outlook · Copilot · ChatGPT",days:["الكتب الرسمية والتقارير بـ Word","العروض التقديمية بـ PowerPoint","الإيميل والملفات والاجتماعات","أتمتة الشغل ومشروع: ملف عمل كامل"],proj:"قوالب جاهزة للكتب والتقارير والعروض."},
+ {n:"07",ar:"Excel وتحليل البيانات الذكي",en:"ZYQ Data",tag:"حوّل الأرقام لقرارات.",who:"للمحاسبين والإداريين والباحثين وكل من يتعامل ويا أرقام.",learn:["المعادلات الأساسية والمتقدمة","الجداول المحورية والفلترة والتنسيق الشرطي","بناء لوحات مؤشرات (Dashboards)","تحليل البيانات بالذكاء الاصطناعي"],tools:"Excel · Copilot · ChatGPT",days:["أساسيات Excel والمعادلات الأهم","الجداول المحورية والفلترة","الرسوم ولوحات المؤشرات","التحليل بالذكاء الاصطناعي ومشروع تقرير"],proj:"لوحة مؤشرات (Dashboard) على بيانات حقيقية."},
+ {n:"08",ar:"المعلّم الذكي",en:"ZYQ Teach",tag:"درّس بأدوات الجيل القادم.",who:"للمعلمين والمدرسين والتدريسيين الجامعيين.",learn:["تحضير الخطط والدروس بسرعة وجودة","إعداد الاختبارات وبنوك الأسئلة","صناعة وسائل تعليمية تفاعلية","إدارة الصف الإلكتروني ومتابعة الطلبة"],tools:"ChatGPT · Gemini · Canva · Classroom · Forms",days:["تحضير الخطط والدروس","الاختبارات وبنوك الأسئلة والتصحيح","الوسائل التعليمية والأنشطة","الصف الإلكتروني ومشروع: وحدة دراسية"],proj:"وحدة دراسية كاملة: خطة وعروض واختبار."},
+ {n:"09",ar:"ابنِ موقعك بالذكاء الاصطناعي",en:"ZYQ Build",tag:"بدون كتابة كود.",who:"لأصحاب المشاريع والمستقلين والطلبة الي يريدون موقع.",learn:["تخطيط موقع ناجح وتحديد صفحاته","بناء موقع كامل بأدوات الذكاء الاصطناعي","نماذج تسجيل وربط الواتساب والسوشيال","نشر الموقع على الإنترنت بدومين"],tools:"أدوات بناء المواقع · Claude · ChatGPT",days:["تخطيط المشروع والصفحات","بناء الموقع بالذكاء الاصطناعي","النماذج والربط والسوشيال","النشر والدومين وعرض المشاريع"],proj:"موقع حقيقي منشور على الإنترنت."},
+ {n:"10",ar:"الأمن السيبراني والحماية الرقمية",en:"ZYQ Secure",tag:"احمِ نفسك وبياناتك.",who:"لكل مستخدم للإنترنت والموظفين وأصحاب الحسابات التجارية.",learn:["فهم أشهر أنواع الاختراق والاحتيال","تأمين الحسابات والأجهزة باحتراف","كشف الروابط المزيفة ورسائل التصيّد","التصرف الصحيح عند الاختراق"],tools:"إدارة كلمات المرور · التحقق بخطوتين · فحص الروابط",days:["أساسيات الأمن وأنواع الهجمات","حماية الحسابات وكلمات المرور","كشف الاحتيال والتصيّد","حماية الأجهزة والشبكات وخطة الطوارئ"],proj:"خطة حماية رقمية شخصية مطبّقة فعلاً."},
+ {n:"11",ar:"عالم البرمجة من الصفر",en:"ZYQ Code",tag:"افهم البرمجة وابدأ صح.",who:"للطلبة والمبتدئين الي يريدون يدخلون مجال البرمجة.",learn:["التفكير البرمجي وأساسيات الخوارزميات","التعرف على لغات البرمجة ومجال كل لغة","كتابة برامج حقيقية بـ Python ولغات الويب","البرمجة بمساعدة الذكاء الاصطناعي"],tools:"Python · HTML · CSS · JavaScript · SQL · VS Code",days:["التفكير البرمجي وخريطة اللغات","Python: لغة الذكاء الاصطناعي","HTML و CSS و JavaScript","قواعد البيانات والبرمجة بالذكاء الاصطناعي"],proj:"برنامج Python صغير وصفحة ويب يكتبها المتدرب.",note:"مدخل شامل يعرّف بكل اللغات؛ الإتقان يحتاج دورات لاحقة."},
+ {n:"12",ar:"الحاسوب من الصفر إلى الاحتراف",en:"ZYQ Basics",tag:"هدية من ZYQ للمجتمع.",free:true,who:"لكبار السن وربّات البيوت والطلبة الجدد وكل مبتدئ.",learn:["تشغيل الحاسوب واستخدام Windows بثقة","إدارة الملفات والطباعة والفلاشة","الإنترنت والإيميل والبحث الآمن","أساسيات Word وأول خطوة بالذكاء الاصطناعي"],tools:"Windows · Word · متصفح · إيميل",days:["الحاسوب وWindows والماوس والكيبورد","الملفات والمجلدات والطباعة","الإنترنت والمتصفح والإيميل","أساسيات Word وأول أداة ذكاء اصطناعي"],proj:"إيميل شخصي وملف Word منسّق يرسله المتدرب بنفسه."}
+];
+const PATHS=[{t:"مسار صانع المحتوى",seq:["02","04","01","05"]},{t:"مسار الموظف المحترف",seq:["02","06","07","10"]},{t:"المسار الأكاديمي",seq:["02","03","08"]},{t:"المسار التقني",seq:["12","11","09","10"]}];
+let COURSES=[];
+function esc(s){return (s==null?'':String(s)).replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+function arr(x){return Array.isArray(x)?x:(x?JSON.parse(x):[])}
+
+async function loadCourses(){
+  const {data}=await sb.from('courses').select('*').eq('active',true).order('sort');
+  COURSES=data||[];renderCourses();
+}
+function renderCourses(){
+  const g=document.getElementById('courseGrid');let h='';
+  COURSES.forEach(c=>{
+    const learn=arr(c.learn),days=arr(c.days);
+    let price;
+    if(c.is_free){price='<span class="main">مجانية</span>'}
+    else if(c.discount_price&&c.discount_price<c.price){price='<span style="text-decoration:line-through;opacity:.55">'+Number(c.price).toLocaleString()+'</span><span class="main" style="color:var(--accent-2)">'+Number(c.discount_price).toLocaleString()+' د.ع</span>'}
+    else{price='<span class="main">'+Number(c.price||150000).toLocaleString()+' د.ع</span>'}
+    h+='<article class="course" id="c'+esc(c.code)+'">'
+      +(c.image_url?'<img class="cimg" src="'+esc(c.image_url)+'" alt="">':'')
+      +'<div class="top"><div class="no">'+esc(c.code)+'</div>'+(c.is_free?'<div class="free">مجانية</div>':'')+'</div>'
+      +'<h3>'+esc(c.ar_title)+'</h3><div class="en-name">'+esc(c.en_title)+'</div><div class="slg">'+esc(c.tagline)+'</div>'
+      +'<div class="who">'+esc(c.who)+'</div>'
+      +'<div class="price">'+price+'<span>4 أيام</span><span>12 ساعة</span></div>'
+      +'<div class="row"><a class="reg" href="#register" onclick="pick(\''+esc(c.code)+'\')">سجّل الآن</a>'
+      +'<button class="more" onclick="tgl(\''+esc(c.code)+'\',this)">تفاصيل ▾</button></div>'
+      +'<div class="det"><h4>ستتعلم</h4><ul>'+learn.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>'
+      +'<h4>الأدوات</h4><div class="tools">'+esc(c.tools)+'</div>'
+      +'<h4>البرنامج — 4 أيام</h4><ul>'+days.map((x,i)=>'<li>اليوم '+(i+1)+': '+esc(x)+'</li>').join('')+'</ul>'
+      +'<h4>المشروع النهائي</h4><div class="proj">'+esc(c.project)+'</div>'
+      +(c.note?'<h4>ملاحظة</h4><div class="who">'+esc(c.note)+'</div>':'')+'</div></article>';
+  });
+  g.innerHTML=h||'<p class="note">لا توجد دورات بعد — سجّل دخول الإدارة واضغط «تعبئة الدورات الافتراضية».</p>';
+  const p=document.getElementById('pathGrid');
+  p.innerHTML=PATHS.map(x=>'<div class="path"><h4>'+esc(x.t)+'</h4><div class="seq">'+x.seq.map((n,i)=>(i?'<span>←</span>':'')+'<b>'+n+'</b>').join('')+'</div></div>').join('');
+  const sel=document.getElementById('regCourse');sel.innerHTML='<option value="">— اختر الدورة —</option>';
+  COURSES.forEach(c=>{const o=document.createElement('option');o.textContent=c.en_title+' — '+c.ar_title+(c.is_free?' (مجانية)':'');sel.appendChild(o)});
+  fillCourseList(COURSES);
+}
+function fillCourseList(list){const dl=document.getElementById('tCourseList');if(!dl)return;dl.innerHTML='';(list||[]).forEach(c=>{const o=document.createElement('option');o.value=c.ar_title+' — '+c.en_title;dl.appendChild(o)})}
+function tgl(n,b){const el=document.getElementById('c'+n);const o=el.classList.toggle('open');b.textContent=o?'إخفاء ▴':'تفاصيل ▾'}
+function pick(n){const c=COURSES.find(x=>x.code===n);if(c)document.getElementById('regCourse').value=c.en_title+' — '+c.ar_title+(c.is_free?' (مجانية)':'')}
+
+async function submitReg(){
+  const name=document.getElementById('rName').value.trim();
+  const phone=document.getElementById('rPhone').value.trim();
+  const spec=document.getElementById('rSpec').value.trim();
+  const course=document.getElementById('regCourse').value;
+  const m=document.getElementById('regMsg');
+  if(!name||!phone){m.style.color='#ff9a9a';m.textContent='⚠️ اكتب الاسم ورقم الموبايل.';return}
+  m.style.color='var(--muted)';m.textContent='⏳ جارٍ الإرسال...';
+  const {error}=await sb.from('registrations').insert({full_name:name,phone:phone,specialty:spec,course:course});
+  if(error){m.style.color='#ff9a9a';m.textContent='تعذّر الإرسال، حاول مرة أخرى.';return}
+  m.style.color='var(--accent-2)';m.textContent='✅ تم استلام طلبك! راح نتواصل وياك قريباً.';
+  document.getElementById('rName').value=document.getElementById('rPhone').value=document.getElementById('rSpec').value='';document.getElementById('regCourse').value='';
+}
+
+/* settings images */
+async function loadSettings(){
+  const {data}=await sb.from('settings').select('*');
+  if(!data)return;const map={};data.forEach(r=>map[r.key]=r.value);
+  if(map.founder){document.getElementById('founderPhoto').innerHTML='<img src="'+map.founder+'" alt="المؤسس">'}
+  ['fac1','fac2','fac3'].forEach(k=>{if(map[k])document.getElementById(k).innerHTML='<img src="'+map[k]+'" alt="">'});
+  if(map.logo){document.documentElement.style.setProperty('--logo','url('+map.logo+')')}
+}
+const SITE_IMGS=[['founder','صورة المؤسس'],['fac1','قاعة التدريب'],['fac2','ركن المشاريع والروبوتات'],['fac3','صالة الاستقبال'],['logo','شعار الأكاديمية']];
+async function loadSite(){
+  const {data}=await sb.from('settings').select('*');const map={};(data||[]).forEach(r=>map[r.key]=r.value);
+  document.getElementById('siteForm').innerHTML=SITE_IMGS.map(([k,label])=>
+    '<div class="field full" style="border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:4px">'
+    +'<label>'+label+'</label>'
+    +(map[k]?'<img src="'+map[k]+'" style="max-width:160px;border-radius:10px;margin:6px 0;border:1px solid var(--line)">':'<div class="note" style="margin:4px 0">لا توجد صورة بعد</div>')
+    +'<div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center"><input id="si_'+k+'" type="file" accept="image/*">'
+    +'<button class="btn btn-primary sm" onclick="saveImg(\''+k+'\')">رفع وحفظ</button></div></div>').join('');
+}
+async function uploadSite(key,file){
+  const path='site/'+key+'_'+Date.now()+'.'+(file.name.split('.').pop()||'jpg');
+  const {error}=await sb.storage.from('media').upload(path,file,{upsert:true});
+  if(error)throw error;return sb.storage.from('media').getPublicUrl(path).data.publicUrl;
+}
+async function saveImg(key){
+  const f=document.getElementById('si_'+key).files[0];const m=document.getElementById('sMsg');
+  if(!f){m.style.color='#ff9a9a';m.textContent='اختر صورة أولاً.';return}
+  m.style.color='var(--muted)';m.textContent='⏳ جارٍ الرفع...';
+  try{
+    const url=await uploadSite(key,f);
+    const {error}=await sb.from('settings').upsert({key:key,value:url});
+    if(error)throw error;
+    m.style.color='var(--accent-2)';m.textContent='✅ تم حفظ الصورة.';loadSite();loadSettings();
+  }catch(e){m.style.color='#ff9a9a';m.textContent='تعذّر الرفع: '+e.message}
+}
+
+/* ===== admin ===== */
+function openLogin(){document.getElementById('loginOv').classList.add('on')}
+function closeOv(id){document.getElementById(id).classList.remove('on')}
+async function adminLogin(){
+  const email=document.getElementById('lEmail').value.trim(),pass=document.getElementById('lPass').value;
+  const m=document.getElementById('lMsg');if(!email||!pass){m.textContent='أدخل البريد وكلمة المرور.';return}
+  m.textContent='⏳ ...';
+  const {error}=await sb.auth.signInWithPassword({email,password:pass});
+  if(error){m.style.color='#ff9a9a';m.textContent='تعذّر الدخول: '+error.message;return}
+  m.textContent='';closeOv('loginOv');document.getElementById('adminOv').classList.add('on');loadAdmin();loadRegs();loadSite();loadTrainees();
+}
+async function adminLogout(){await sb.auth.signOut();closeOv('adminOv')}
+function tab(id,b){document.querySelectorAll('.pane').forEach(p=>p.classList.remove('on'));document.getElementById(id).classList.add('on');document.querySelectorAll('.tabs button').forEach(x=>x.classList.remove('act'));b.classList.add('act')}
+
+let ADMINC=[];
+async function loadAdmin(){
+  const {data,error}=await sb.from('courses').select('*').order('sort');
+  const box=document.getElementById('adminCourses');
+  if(error){box.innerHTML='<p class="note">خطأ: '+error.message+'</p>';return}
+  ADMINC=data||[];
+  box.innerHTML=ADMINC.length?ADMINC.map(c=>'<div class="arow"><div class="n">'+esc(c.code)+'</div>'
+    +'<div class="t"><b>'+esc(c.ar_title)+'</b><small>'+esc(c.en_title)+(c.is_free?' · مجانية':' · 150,000 د.ع')+(c.active?'':' · (مخفية)')+'</small></div>'
+    +'<button class="btn btn-ghost sm" onclick="editCourse(\''+c.id+'\')">تعديل</button>'
+    +'<button class="btn red sm" onclick="delCourse(\''+c.id+'\')">حذف</button></div>').join(''):'<p class="note">ماكو دورات بعد. اضغط «تعبئة الدورات الافتراضية».</p>';
+  fillCourseList(ADMINC);
+}
+async function seedDefaults(){
+  const m=document.getElementById('cMsg');
+  const {count}=await sb.from('courses').select('*',{count:'exact',head:true});
+  if(count>0){if(!confirm('يوجد '+count+' دورة بالفعل. إضافة الـ12 الافتراضية فوقها؟'))return}
+  m.style.color='var(--muted)';m.textContent='⏳ جارٍ التعبئة...';
+  const rows=DEFAULTS.map(c=>({code:c.n,ar_title:c.ar,en_title:c.en,tagline:c.tag,who:c.who,price:c.free?null:150000,is_free:!!c.free,learn:c.learn,tools:c.tools,days:c.days,project:c.proj,note:c.note||null,sort:parseInt(c.n),active:true}));
+  const {error}=await sb.from('courses').insert(rows);
+  if(error){m.style.color='#ff9a9a';m.textContent='خطأ: '+error.message;return}
+  m.style.color='var(--accent-2)';m.textContent='✅ تمت تعبئة 12 دورة.';loadAdmin();loadCourses();
+}
+function cField(id,label,val,ph){return '<div class="field full"><label>'+label+'</label><input id="'+id+'" value="'+esc(val||'')+'" placeholder="'+(ph||'')+'"></div>'}
+function cArea(id,label,val){return '<div class="field full"><label>'+label+'</label><textarea id="'+id+'">'+esc(val||'')+'</textarea></div>'}
+function newCourse(){showEditor({})}
+function editCourse(id){showEditor(ADMINC.find(c=>c.id===id)||{})}
+function showEditor(c){
+  const learn=arr(c.learn).join('\n'),days=arr(c.days).join('\n');
+  document.getElementById('editorBox').innerHTML='<div class="editor"><div class="form">'
+    +'<div class="field"><label>الرقم/الكود</label><input id="eCode" value="'+esc(c.code||'')+'" placeholder="13"></div>'
+    +'<div class="field"><label>الترتيب</label><input id="eSort" type="number" value="'+(c.sort!=null?c.sort:'')+'"></div>'
+    +'<div class="field"><label>الاسم بالعربي</label><input id="eAr" value="'+esc(c.ar_title||'')+'"></div>'
+    +'<div class="field"><label>الاسم بالإنجليزي</label><input id="eEn" value="'+esc(c.en_title||'')+'"></div>'
+    +'<div class="field full"><label>الشعار القصير</label><input id="eTag" value="'+esc(c.tagline||'')+'"></div>'
+    +'<div class="field full"><label>لمن (الفئة المستهدفة)</label><input id="eWho" value="'+esc(c.who||'')+'"></div>'
+    +'<div class="field"><label>السعر (دينار)</label><input id="ePrice" type="number" value="'+(c.price!=null?c.price:150000)+'"></div>'
+    +'<div class="field"><label>سعر الخصم (اختياري)</label><input id="eDisc" type="number" value="'+(c.discount_price!=null?c.discount_price:'')+'" placeholder="بدون خصم"></div>'
+    +'<div class="field"><label>مجانية؟</label><select id="eFree"><option value="false"'+(c.is_free?'':' selected')+'>لا</option><option value="true"'+(c.is_free?' selected':'')+'>نعم</option></select></div>'
+    +'<div class="field full"><label>الأدوات</label><input id="eTools" value="'+esc(c.tools||'')+'"></div>'
+    +'<div class="field full"><label>ستتعلم (سطر لكل نقطة)</label><textarea id="eLearn">'+esc(learn)+'</textarea></div>'
+    +'<div class="field full"><label>البرنامج 4 أيام (سطر لكل يوم)</label><textarea id="eDays">'+esc(days)+'</textarea></div>'
+    +'<div class="field full"><label>المشروع النهائي</label><input id="eProj" value="'+esc(c.project||'')+'"></div>'
+    +'<div class="field full"><label>ملاحظة (اختياري)</label><input id="eNote" value="'+esc(c.note||'')+'"></div>'
+    +'<div class="field full"><label>صورة الدورة (اختياري)</label><input id="eImg" type="file" accept="image/*"></div>'
+    +'<div class="field"><label>ظاهرة؟</label><select id="eActive"><option value="true"'+(c.active===false?'':' selected')+'>نعم</option><option value="false"'+(c.active===false?' selected':'')+'>لا (مخفية)</option></select></div>'
+    +'<div class="actions"><button class="btn btn-primary sm" onclick="saveCourse(\''+(c.id||'')+'\',\''+esc(c.image_url||'')+'\')">حفظ</button>'
+    +'<button class="btn btn-ghost sm" onclick="document.getElementById(\'editorBox\').innerHTML=\'\'">إلغاء</button></div>'
+    +'</div></div>';
+  document.getElementById('editorBox').scrollIntoView({behavior:'smooth',block:'center'});
+}
+async function uploadImg(file){
+  const path='courses/'+Date.now()+'_'+Math.random().toString(36).slice(2)+'.'+(file.name.split('.').pop()||'jpg');
+  const {error}=await sb.storage.from('media').upload(path,file,{upsert:true});
+  if(error)throw error;
+  return sb.storage.from('media').getPublicUrl(path).data.publicUrl;
+}
+async function saveCourse(id,curImg){
+  const m=document.getElementById('cMsg');m.style.color='var(--muted)';m.textContent='⏳ جارٍ الحفظ...';
+  const g=i=>document.getElementById(i);
+  let image_url=curImg||null;
+  const f=g('eImg').files[0];
+  if(f){try{image_url=await uploadImg(f)}catch(e){m.style.color='#ff9a9a';m.textContent='تعذّر رفع الصورة: '+e.message+' (تأكد من إنشاء مخزن media)';return}}
+  const row={code:g('eCode').value.trim(),sort:parseInt(g('eSort').value)||0,ar_title:g('eAr').value.trim(),en_title:g('eEn').value.trim(),
+    tagline:g('eTag').value.trim(),who:g('eWho').value.trim(),price:g('eFree').value==='true'?null:(parseInt(g('ePrice').value)||0),
+    is_free:g('eFree').value==='true',discount_price:g('eDisc').value?parseInt(g('eDisc').value):null,tools:g('eTools').value.trim(),
+    learn:g('eLearn').value.split('\n').map(s=>s.trim()).filter(Boolean),
+    days:g('eDays').value.split('\n').map(s=>s.trim()).filter(Boolean),
+    project:g('eProj').value.trim(),note:g('eNote').value.trim()||null,image_url:image_url,active:g('eActive').value==='true'};
+  let res;
+  if(id){res=await sb.from('courses').update(row).eq('id',id)}else{res=await sb.from('courses').insert(row)}
+  if(res.error){m.style.color='#ff9a9a';m.textContent='خطأ: '+res.error.message;return}
+  m.style.color='var(--accent-2)';m.textContent='✅ تم الحفظ.';document.getElementById('editorBox').innerHTML='';loadAdmin();loadCourses();
+}
+async function delCourse(id){
+  if(!confirm('حذف هذه الدورة نهائياً؟'))return;
+  const {error}=await sb.from('courses').delete().eq('id',id);
+  const m=document.getElementById('cMsg');
+  if(error){m.style.color='#ff9a9a';m.textContent='خطأ: '+error.message;return}
+  m.style.color='var(--accent-2)';m.textContent='✅ تم الحذف.';loadAdmin();loadCourses();
+}
+
+let REGS=[];
+async function loadRegs(){
+  const {data,error}=await sb.from('registrations').select('*').order('created_at',{ascending:false});
+  if(error)return;REGS=data||[];
+  document.getElementById('regStats').innerHTML='<div class="statbox"><div class="n">'+REGS.length+'</div><div class="l">إجمالي المسجّلين</div></div>';
+  let h='<thead><tr><th>#</th><th>الاسم</th><th>الموبايل</th><th>التخصص</th><th>الدورة</th><th>التاريخ</th><th></th></tr></thead><tbody>';
+  REGS.forEach((r,i)=>{h+='<tr><td>'+(i+1)+'</td><td style="color:#fff">'+esc(r.full_name)+'</td><td dir="ltr">'+esc(r.phone)+'</td><td>'+esc(r.specialty)+'</td><td>'+esc(r.course)+'</td><td>'+(r.created_at?new Date(r.created_at).toLocaleDateString('ar'):'')+'</td><td><button class="btn red sm" onclick="delReg(\''+r.id+'\')">حذف</button></td></tr>'});
+  document.getElementById('regTable').innerHTML=h+'</tbody>';
+}
+async function delReg(id){if(!confirm('حذف هذا المسجّل؟'))return;await sb.from('registrations').delete().eq('id',id);loadRegs()}
+function exportRegs(){
+  if(!REGS.length){alert('لا يوجد مسجّلون.');return}
+  const rows=REGS.map((r,i)=>({'#':i+1,'الاسم':r.full_name,'الموبايل':r.phone,'التخصص':r.specialty,'الدورة':r.course,'التاريخ':r.created_at?new Date(r.created_at).toLocaleString('ar'):''}));
+  const ws=XLSX.utils.json_to_sheet(rows);const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,'المسجّلون');XLSX.writeFile(wb,'مسجلو-ZYQ.xlsx');
+}
+
+/* ===== trainees + grades + golden ===== */
+let TRAINEES=[];
+async function loadTrainees(){
+  const box=document.getElementById('traineeList');if(!box)return;
+  const {data,error}=await sb.from('trainees').select('*').order('course').order('grade',{ascending:false});
+  if(error){box.innerHTML='<p class="note">خطأ: '+esc(error.message)+'</p>';return}
+  TRAINEES=data||[];
+  // compute golden: highest grade per course
+  const best={};
+  TRAINEES.forEach(t=>{const key=t.course||'';const g=Number(t.grade||0);if(best[key]==null||g>best[key])best[key]=g});
+  TRAINEES.forEach(t=>{t._golden=(Number(t.grade||0)===best[t.course||'']&&Number(t.grade||0)>0)});
+  if(!TRAINEES.length){box.innerHTML='<p class="note">ماكو متدربين بعد. أضِف متدرب من الأعلى.</p>';return}
+  // group by course
+  const groups={};TRAINEES.forEach(t=>{(groups[t.course||'—']=groups[t.course||'—']||[]).push(t)});
+  let h='';
+  Object.keys(groups).forEach(course=>{
+    h+='<h3 style="text-align:right;color:var(--accent-3);font-size:1.05rem;margin:18px 0 8px">'+esc(course)+'</h3>';
+    groups[course].forEach(t=>{
+      h+='<div class="arow"><input type="checkbox" class="tchk" value="'+t.id+'" style="width:18px;height:18px;flex:0 0 auto;accent-color:var(--accent)"><div class="t"><b>'+esc(t.full_name)+(t._golden?' <span class="badge-gold">⭐ المتدرب المثالي</span>':'')+'</b>'
+        +'<small>الدرجة: '+esc(String(t.grade!=null?t.grade:'—'))+(t.cert_serial?' · شهادة: '+esc(t.cert_serial):'')+'</small></div>'
+        +'<button class="btn btn-ghost sm" onclick="gradeTrainee(\''+t.id+'\')">الدرجة</button>'
+        +'<button class="btn btn-primary sm" onclick="issueCert(\''+t.id+'\',\'ar\')">شهادة عربي</button>'
+        +'<button class="btn gold sm" onclick="issueCert(\''+t.id+'\',\'en\')">EN</button>'
+        +'<button class="btn red sm" onclick="delTrainee(\''+t.id+'\')">حذف</button></div>';
+    });
+  });
+  box.innerHTML=h;
+}
+async function addTrainee(){
+  const g=i=>document.getElementById(i),m=document.getElementById('trMsg');
+  const name=g('tName').value.trim(),course=g('tCourse').value,grade=g('tGrade').value?parseInt(g('tGrade').value):null;
+  if(!name||!course){m.style.color='#ff9a9a';m.textContent='أدخل الاسم واختر الدورة.';return}
+  m.style.color='var(--muted)';m.textContent='⏳ ...';
+  const {error}=await sb.from('trainees').insert({full_name:name,course:course,grade:grade,completed:true});
+  if(error){m.style.color='#ff9a9a';m.textContent='خطأ: '+esc(error.message);return}
+  m.style.color='var(--accent-2)';m.textContent='✅ تمت الإضافة.';g('tName').value='';g('tGrade').value='';loadTrainees();
+}
+async function gradeTrainee(id){
+  const t=TRAINEES.find(x=>x.id===id);if(!t)return;
+  const v=prompt('درجة المتدرب '+t.full_name+' (من 100):',t.grade!=null?t.grade:'');
+  if(v===null)return;const grade=parseInt(v);if(isNaN(grade)){alert('درجة غير صحيحة');return}
+  const {error}=await sb.from('trainees').update({grade:grade}).eq('id',id);
+  if(error){alert('خطأ: '+error.message);return}loadTrainees();
+}
+async function delTrainee(id){if(!confirm('حذف هذا المتدرب؟'))return;await sb.from('trainees').delete().eq('id',id);loadTrainees()}
+
+/* ===== certificates ===== */
+let CERT_LANG='ar';let CURRENT_CERT=null;
+function newSerial(){return 'ZYQ-'+new Date().getFullYear()+'-'+Math.random().toString(36).slice(2,7).toUpperCase()}
+async function issueCert(id,lang){
+  const t=TRAINEES.find(x=>x.id===id);if(!t)return;
+  let serial=t.cert_serial;
+  if(!serial){serial=newSerial();
+    const {error}=await sb.from('trainees').update({cert_serial:serial,cert_issued_at:new Date().toISOString(),completed:true}).eq('id',id);
+    if(error){alert('تعذّر إصدار الشهادة: '+error.message);return}
+    t.cert_serial=serial;}
+  renderCert(t,lang);
+}
+function verifyUrlFor(serial){return location.origin+location.pathname+'#verify?s='+encodeURIComponent(serial)}
+function fillQR(scope,serial){const q=scope.querySelector('.qrbox');if(!q)return;q.innerHTML='';try{new QRCode(q,{text:verifyUrlFor(serial),width:88,height:88,correctLevel:QRCode.CorrectLevel.M})}catch(e){q.textContent='QR'}}
+function certHTML(t,lang){
+  const serial=t.cert_serial||newSerial();
+  const d=t.cert_issued_at?new Date(t.cert_issued_at):new Date();
+  const dateAr=d.toLocaleDateString('ar-EG-u-nu-latn',{year:'numeric',month:'long',day:'numeric'});
+  const dateEn=d.toLocaleDateString('en-GB',{year:'numeric',month:'long',day:'numeric'});
+  const golden=t._golden;
+  let inner;
+  if(lang==='en'){
+    inner='<div class="cert en"><div class="wm"></div>'
+      +'<div class="ctop"><span class="clogo"></span><div class="cbrand">ZYQ<small>AI &amp; DIGITAL ACADEMY</small></div><span style="width:68px"></span></div>'
+      +'<h2>Certificate of Completion</h2><div class="sub">This certifies that</div>'
+      +'<div class="cname">'+esc(t.full_name)+'</div>'
+      +'<div class="cline">has successfully completed the course<br><span class="cgold">“'+esc(t.course)+'”</span><br>at ZYQ AI &amp; Digital Academy.</div>'
+      +(golden?'<div class="cstar">⭐ Outstanding Trainee — Highest Grade</div>':'')
+      +'<div class="cfoot"><div class="sig"><div class="l"></div><b>Dr. Ahmed Adnan Al-Mhanna</b><small>Founder &amp; Director</small></div>'
+      +'<div class="cmeta">Date: '+dateEn+'<br>Serial: '+esc(serial)+'</div>'
+      +'<div class="cqr"><div class="qrbox"></div><small>Scan to verify</small></div></div></div>';
+  }else{
+    inner='<div class="cert"><div class="wm"></div>'
+      +'<div class="ctop"><span class="clogo"></span><div class="cbrand">ZYQ<small>زيك للذكاء الاصطناعي</small></div><span style="width:68px"></span></div>'
+      +'<h2>شهادة إتمام دورة</h2><div class="sub">تشهد أكاديمية زيك (ZYQ) بأن</div>'
+      +'<div class="cname">'+esc(t.full_name)+'</div>'
+      +'<div class="cline">قد أتمّ بنجاح دورة<br><span class="cgold">«'+esc(t.course)+'»</span><br>ضمن برامج أكاديمية زيك للذكاء الاصطناعي والمهارات الرقمية.</div>'
+      +(golden?'<div class="cstar">⭐ المتدرب المثالي — صاحب أعلى درجة</div>':'')
+      +'<div class="cfoot"><div class="sig"><div class="l"></div><b>م.د. أحمد عدنان المحنّا</b><small>المؤسس والمدير</small></div>'
+      +'<div class="cmeta">التاريخ: '+dateAr+'<br>التسلسل: '+esc(serial)+'</div>'
+      +'<div class="cqr"><div class="qrbox"></div><small>امسح للتحقق</small></div></div></div>';
+  }
+  return inner;
+}
+function renderCert(t,lang){
+  CERT_LANG=lang;CURRENT_CERT=t;
+  const wrap=document.getElementById('certWrap');
+  wrap.innerHTML=certHTML(t,lang);
+  document.getElementById('certOv').classList.add('on');
+  fillQR(wrap,t.cert_serial||newSerial());
+}
+function previewCert(lang){renderCert({full_name:(lang==='en'?'Trainee Full Name':'اسم المتدرب الكامل'),course:(lang==='en'?'Course Name':'اسم الدورة'),cert_serial:'ZYQ-'+new Date().getFullYear()+'-XXXXX',cert_issued_at:new Date().toISOString(),_golden:true},lang)}
+// render one cert HTML into the off-screen stage and rasterize it
+async function certCanvas(t,lang){
+  const stage=document.getElementById('renderStage');
+  stage.innerHTML='<div class="certpage" style="margin:0">'+certHTML(t,lang)+'</div>';
+  const el=stage.querySelector('.cert');
+  fillQR(stage,t.cert_serial||newSerial());
+  await new Promise(r=>setTimeout(r,250));
+  const cv=await html2canvas(el,{scale:2,backgroundColor:'#021433',useCORS:true,windowWidth:1100});
+  stage.innerHTML='';
+  return cv;
+}
+async function downloadCert(){
+  const t=CURRENT_CERT;if(!t)return;
+  const m=document.getElementById('certWrap');
+  try{const cv=await certCanvas(t,CERT_LANG);const a=document.createElement('a');a.href=cv.toDataURL('image/png');a.download='ZYQ-Certificate-'+esc(t.full_name)+'.png';a.click();}
+  catch(e){alert('تعذّر التحميل: '+e.message)}
+}
+async function downloadCertPDF(){
+  const t=CURRENT_CERT;if(!t)return;
+  try{const cv=await certCanvas(t,CERT_LANG);const {jsPDF}=window.jspdf;const pdf=new jsPDF('l','mm','a4');pdf.addImage(cv.toDataURL('image/png'),'PNG',0,0,297,210);pdf.save('ZYQ-Certificate-'+t.full_name+'.pdf');}
+  catch(e){alert('تعذّر إنشاء PDF: '+e.message)}
+}
+function toggleAll(cb){document.querySelectorAll('.tchk').forEach(c=>c.checked=cb.checked)}
+async function exportBatchPDF(lang){
+  const ids=[...document.querySelectorAll('.tchk:checked')].map(c=>c.value);
+  if(!ids.length){alert('حدّد متدرباً واحداً على الأقل من القائمة.');return}
+  const m=document.getElementById('trMsg');
+  for(const id of ids){const t=TRAINEES.find(x=>x.id===id);if(t&&!t.cert_serial){const serial=newSerial();const {error}=await sb.from('trainees').update({cert_serial:serial,cert_issued_at:new Date().toISOString(),completed:true}).eq('id',id);if(!error)t.cert_serial=serial;}}
+  const {jsPDF}=window.jspdf;const pdf=new jsPDF('l','mm','a4');let n=0;
+  for(const id of ids){const t=TRAINEES.find(x=>x.id===id);if(!t)continue;
+    m.style.color='var(--muted)';m.textContent='⏳ جارٍ تجهيز الشهادة '+(n+1)+' من '+ids.length+'...';
+    try{const cv=await certCanvas(t,lang);if(n>0)pdf.addPage('a4','l');pdf.addImage(cv.toDataURL('image/png'),'PNG',0,0,297,210);n++;}catch(e){}
+  }
+  if(!n){m.style.color='#ff9a9a';m.textContent='تعذّر التجهيز.';return}
+  pdf.save('ZYQ-Certificates-'+n+'.pdf');
+  m.style.color='var(--accent-2)';m.textContent='✅ تم تنزيل '+n+' شهادة بملف PDF.';
+}
+
+/* ===== public certificate verification ===== */
+function openVerify(){document.getElementById('verifyOv').classList.add('on')}
+async function doVerify(){
+  const s=document.getElementById('vSerial').value.trim();const r=document.getElementById('vResult');
+  if(!s){r.innerHTML='';return}
+  r.innerHTML='<p class="note">⏳ جارٍ التحقق...</p>';
+  const {data,error}=await sb.rpc('verify_cert',{p_serial:s});
+  if(error){r.innerHTML='<p class="note" style="color:#ff9a9a">تعذّر التحقق: '+esc(error.message)+'</p>';return}
+  const row=Array.isArray(data)?data[0]:data;
+  if(!row){r.innerHTML='<div style="background:rgba(255,80,80,.12);border:1px solid rgba(255,120,120,.4);border-radius:12px;padding:16px;text-align:center"><b style="color:#ff9a9a">✗ شهادة غير موجودة</b><br><small class="note">الرقم التسلسلي غير صحيح أو غير مُصدَر.</small></div>';return}
+  r.innerHTML='<div style="background:rgba(61,139,255,.12);border:1px solid var(--line-2);border-radius:12px;padding:18px;text-align:center">'
+    +'<b style="color:var(--accent-2);font-size:1.1rem">✓ شهادة موثّقة</b>'
+    +'<div style="margin-top:10px;font-size:1.2rem;color:#fff;font-weight:800">'+esc(row.full_name)+'</div>'
+    +'<div class="note" style="margin-top:4px">'+esc(row.course)+'</div>'
+    +(row.grade!=null?'<div class="note">الدرجة: '+esc(String(row.grade))+'</div>':'')
+    +'<div class="note" style="margin-top:6px;font-size:.8rem">صادرة من أكاديمية ZYQ · '+esc(s)+'</div></div>';
+}
+
+loadCourses();loadSettings();
+// deep-link verification: #verify?s=SERIAL
+(function(){
+  if(location.hash.indexOf('verify')>-1){
+    const q=location.hash.split('?')[1]||'';const p=new URLSearchParams(q);const s=p.get('s');
+    openVerify();if(s){const inp=document.getElementById('vSerial');if(inp){inp.value=s;doVerify()}}
+  }
+})();
+(function(){
+  var t=new Date('2026-12-18T18:00:00+03:00').getTime();
+  var d=document.getElementById('cd-d'),h=document.getElementById('cd-h'),m=document.getElementById('cd-m'),s=document.getElementById('cd-s');
+  function p(n){return n<10?'0'+n:''+n}
+  function tick(){var x=t-Date.now();if(x<=0){d.textContent=h.textContent=m.textContent=s.textContent='0';document.querySelector('.count .k').textContent='انطلقت الأكاديمية — أهلاً بكم';return}
+    d.textContent=Math.floor(x/86400000);h.textContent=p(Math.floor(x%86400000/3600000));m.textContent=p(Math.floor(x%3600000/60000));s.textContent=p(Math.floor(x%60000/1000));}
+  tick();setInterval(tick,1000);
+})();
+</script>
+</body>
+</html>
